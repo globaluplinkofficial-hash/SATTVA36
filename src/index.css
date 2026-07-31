@@ -1,0 +1,194 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --bg: #fafaf7;
+    --ink: #1a1a18;
+    --accent: #4a4a35;
+    --accent-dark: #2c2c20;
+    --gold: #d4af37;
+    --gold-light: #f3e5c8;
+    --card-bg: rgba(255, 255, 255, 0.75);
+    --card-border: rgba(255, 255, 255, 0.85);
+  }
+
+  body {
+    font-family: 'Montserrat', sans-serif;
+    background-color: #fafaf7;
+    background-image: 
+      radial-gradient(at 10% 20%, rgba(212, 175, 55, 0.05) 0px, transparent 50%),
+      radial-gradient(at 90% 80%, rgba(90, 90, 64, 0.04) 0px, transparent 50%),
+      radial-gradient(at 50% 50%, rgba(255, 255, 255, 0.8) 0px, transparent 100%);
+    background-attachment: fixed;
+    color: var(--ink);
+  }
+
+  h1, h2, h3, h4, .serif {
+    font-family: 'Cormorant Garamond', serif;
+  }
+}
+
+.font-serif {
+  font-family: 'Cormorant Garamond', serif;
+}
+
+.font-sans {
+  font-family: 'Montserrat', sans-serif;
+}
+
+/* Liquid Glass Utilities */
+.liquid-glass {
+  background: rgba(255, 255, 255, 0.65);
+  backdrop-filter: blur(16px) saturate(180%);
+  -webkit-backdrop-filter: blur(16px) saturate(180%);
+  border: 1px solid rgba(255, 255, 255, 0.8);
+  box-shadow: 
+    0 8px 32px 0 rgba(45, 45, 36, 0.06),
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.9),
+    inset 0 -1px 0 0 rgba(0, 0, 0, 0.02);
+}
+
+.liquid-glass-card {
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.85) 0%, rgba(248, 246, 238, 0.6) 100%);
+  backdrop-filter: blur(20px) saturate(160%);
+  -webkit-backdrop-filter: blur(20px) saturate(160%);
+  border: 1px solid rgba(255, 255, 255, 0.9);
+  box-shadow: 
+    0 12px 40px -10px rgba(45, 45, 36, 0.08),
+    inset 0 1px 1px 0 rgba(255, 255, 255, 1);
+  transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.liquid-glass-card:hover {
+  transform: translateY(-4px);
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.95) 0%, rgba(250, 248, 240, 0.8) 100%);
+  box-shadow: 
+    0 20px 48px -12px rgba(197, 160, 89, 0.18),
+    0 0 0 1px rgba(212, 175, 55, 0.3),
+    inset 0 1px 2px 0 rgba(255, 255, 255, 1);
+}
+
+.liquid-glass-pill {
+  background: rgba(255, 255, 255, 0.7);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.85);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.03), inset 0 1px 0 rgba(255, 255, 255, 0.8);
+}
+
+.liquid-button {
+  position: relative;
+  overflow: hidden;
+  transition: all 0.3s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.liquid-button::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.4),
+    transparent
+  );
+  transition: 0.5s;
+}
+
+.liquid-button:hover::before {
+  left: 100%;
+}
+
+.vertical-text {
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.25em;
+  opacity: 0.7;
+}
+
+.arch-image {
+  border-radius: 320px 320px 0 0;
+}
+
+.arch-card {
+  border-radius: 200px 200px 12px 12px;
+}
+
+.accent-line {
+  width: 40px;
+  height: 1px;
+  background-color: var(--gold);
+}
+
+.nav-link {
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.18em;
+  color: var(--accent);
+  transition: opacity 0.2s, color 0.2s;
+}
+
+.nav-link:hover {
+  color: var(--gold);
+}
+
+/* Keyframes for prayer flags fluttering */
+@keyframes flagFlutter {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  25% { transform: translateY(-3px) rotate(-1.5deg); }
+  75% { transform: translateY(3px) rotate(1.5deg); }
+}
+
+.animate-flutter {
+  animation: flagFlutter 3.5s ease-in-out infinite;
+}
+
+/* Keyframes for steam particles */
+@keyframes steamParticle {
+  0% { transform: translateY(0) scale(0.8) rotate(0deg); opacity: 0; }
+  30% { opacity: 0.8; }
+  100% { transform: translateY(-40px) scale(1.4) rotate(15deg); opacity: 0; }
+}
+
+.animate-steam {
+  animation: steamParticle 2.8s cubic-bezier(0.2, 0.8, 0.4, 1) infinite;
+}
+
+/* Keyframes for liquid wave flow */
+@keyframes waveFlow {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+.animate-wave {
+  animation: waveFlow 4s linear infinite;
+}
+
+/* Keyframes for liquid ambient movement */
+@keyframes floatGlow {
+  0%, 100% { transform: translateY(0px) scale(1); }
+  50% { transform: translateY(-10px) scale(1.05); }
+}
+
+.animate-float-slow {
+  animation: floatGlow 8s ease-in-out infinite;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #fafaf7;
+}
+::-webkit-scrollbar-thumb {
+  background: #c5a059;
+  border-radius: 3px;
+}
+
+

@@ -1,0 +1,8 @@
+{
+  "name": "Remix SATTVA",
+  "description": "Single-origin teas cultivated at the extreme altitudes of the Nepali Himalaya. Pure, high-altitude leaves, organic harvest lots, and sacred steep rituals.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
